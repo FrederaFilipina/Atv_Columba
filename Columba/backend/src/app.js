@@ -1,0 +1,26 @@
+import express from "express";
+import cors from "cors";
+import authRoutes from "./routes/authRoute.js";
+import usuarioRoutes from "./routes/usuarioRoute.js";
+import avesRoutes from "./routes/avesRoute.js";
+import cartasRoutes from "./routes/cartasRoute.js";
+import postagemRoutes from "./routes/postagemRoute.js";
+import amizadesRoutes from "./routes/amizadesRoute.js";
+import notificacoesRoutes from "./routes/notificacoesRoute.js";
+import cepRoutes from "./routes/cepRoute.js";
+import { errorHandler } from "./middlewares/error.js";
+
+const app=express();
+app.use(cors({ origin: process.env.FRONTEND_URL?.split(",") || true }));
+app.use(express.json({limit:"1mb"}));
+app.get("/",(req,res)=>res.json({mensagem:"API Columba funcionando!"}));
+app.use("/api/cep",cepRoutes);
+app.use("/api/auth",authRoutes);
+app.use("/api/usuarios",usuarioRoutes);
+app.use("/api/aves",avesRoutes);
+app.use("/api/cartas",cartasRoutes);
+app.use("/api/postagens",postagemRoutes);
+app.use("/api/amizades",amizadesRoutes);
+app.use("/api/notificacoes",notificacoesRoutes);
+app.use(errorHandler);
+export default app;

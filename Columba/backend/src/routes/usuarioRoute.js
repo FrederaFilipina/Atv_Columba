@@ -1,0 +1,10 @@
+import { Router } from "express";
+import * as c from "../controllers/usuarioController.js";
+import { autenticar, apenasAdmin, exigirSenhaAtualizada } from "../middlewares/auth.js";
+const router=Router();
+router.use(autenticar, exigirSenhaAtualizada);
+router.get("/perfil",c.perfil);
+router.put("/perfil",c.atualizar);
+router.delete("/perfil",c.excluir);
+router.get("/",apenasAdmin,c.listar);
+export default router;
