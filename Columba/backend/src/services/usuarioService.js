@@ -1,5 +1,6 @@
 import * as repo from "../repositories/usuarioRepository.js";
 import { obterCoordenadas } from "./geolocalizacaoService.js";
+import { removerArquivoPublico } from "../utils/arquivos.js";
 
 function erro(mensagem, status = 400) {
   return Object.assign(new Error(mensagem), { status });
@@ -23,10 +24,17 @@ export async function atualizar(id, dados) {
     }
     Object.assign(atualizacao, await obterCoordenadas(endereco));
   }
-  return repo.atualizar(id, atualizacao);
+  const anterior = "foto_perfil" in atualizacao ? await perfil(id) : null;
+  const atualizado = await repo.atualizar(id, atualizacao);
+  if (anterior?.foto_perfil && anterior.foto_perfil !== atualizado?.foto_perfil) {
+    await removerArquivoPublico(anterior.foto_perfil);
+  }
+  return atualizado;
 }
 
 export async function excluir(id) {
-  await perfil(id);
-  return repo.excluir(id);
+  const usuario = await perfil(id);
+  const excluido = await repo.excluir(id);
+  if (excluido && usuario.foto_perfil) await removerArquivoPublico(usuario.foto_perfil);
+  return excluido;
 }

@@ -69,3 +69,23 @@ UPDATE usuarios SET tipo='ADMIN' WHERE email='seu-email@exemplo.com';
 - `POST /api/postagens/processar-entregas` (ADMIN; também executado automaticamente pelo servidor)
 
 Todas as rotas privadas exigem `Authorization: Bearer <token>`.
+
+
+## Armazenamento de imagens
+
+O backend cria automaticamente as pastas `uploads/usuarios` e `uploads/aves` ao iniciar.
+As imagens são enviadas por `multipart/form-data` e o MySQL armazena somente o caminho
+público relativo (por exemplo, `/uploads/usuarios/arquivo.jpg`). O Express disponibiliza
+os arquivos pela rota `/uploads`.
+
+- Cadastro: campo `foto_perfil` na rota `POST /api/auth/cadastro`.
+- Atualização de perfil: campo `foto_perfil` na rota `PUT /api/usuarios/perfil`.
+- Cadastro/edição de ave (ADMIN): campo `imagem` nas rotas `POST /api/aves` e `PUT /api/aves/:id`.
+- Formatos aceitos: JPG, PNG, WEBP e GIF; limite de 5 MB por imagem.
+
+Faça backup da pasta `uploads` junto com o banco de dados. Se o backend for hospedado em
+um ambiente com sistema de arquivos efêmero, configure armazenamento persistente antes
+de colocar a aplicação em produção.
+
+- Exclusão da própria conta: `DELETE /api/usuarios/perfil` (usuário autenticado).
+- Exclusão de outro usuário: `DELETE /api/usuarios/:id` (somente ADMIN).

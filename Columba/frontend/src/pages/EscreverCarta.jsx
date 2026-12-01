@@ -1,7 +1,75 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Feather, Bird, Send } from "lucide-react";
-import { amizadeService, aveService, cartaService, erroApi } from "../services/api";
+import { Feather, Bird, Send, Gauge, Shield, Compass } from "lucide-react";
+import {
+  amizadeService,
+  aveService,
+  cartaService,
+  erroApi,
+  urlImagem,
+} from "../services/api";
+
+const classificacao = {
+  1: "Baixa",
+  2: "Média",
+  3: "Alta",
+  4: "Muito alta",
+};
+
+function CartaoAve({ item, selecionada, onSelecionar }) {
+  const [imagemComErro, setImagemComErro] = useState(false);
+  const imagem = urlImagem(item.imagem);
+
+  useEffect(() => {
+    setImagemComErro(false);
+  }, [imagem]);
+
+  return (
+    <button
+      type="button"
+      className={`ave-card ${selecionada ? "selecionada" : ""}`}
+      onClick={onSelecionar}
+      aria-pressed={selecionada}
+      aria-label={`Selecionar ${item.nome}`}
+    >
+      <div className="ave-card-imagem">
+        {imagem && !imagemComErro ? (
+          <img
+            src={imagem}
+            alt={item.nome}
+            loading="lazy"
+            onError={() => setImagemComErro(true)}
+          />
+        ) : (
+          <div className="ave-card-sem-imagem" aria-hidden="true">
+            <Bird size={48} />
+            <span>Imagem indisponível</span>
+          </div>
+        )}
+        {selecionada && <span className="ave-card-selo">Selecionada</span>}
+      </div>
+
+      <div className="ave-card-conteudo">
+        <h3>{item.nome}</h3>
+        <div className="ave-card-atributo">
+          <Gauge size={17} />
+          <span>Velocidade média</span>
+          <strong>{item.velocidade} km/h</strong>
+        </div>
+        <div className="ave-card-atributo">
+          <Shield size={17} />
+          <span>Resistência</span>
+          <strong>{classificacao[item.resistencia] || item.resistencia}</strong>
+        </div>
+        <div className="ave-card-atributo">
+          <Compass size={17} />
+          <span>Orientação</span>
+          <strong>{classificacao[item.orientacao] || item.orientacao}</strong>
+        </div>
+      </div>
+    </button>
+  );
+}
 
 export default function EscreverCarta() {
   const [destinatario, setDestinatario] = useState("");
@@ -18,7 +86,9 @@ export default function EscreverCarta() {
   useEffect(() => {
     amizadeService.listar()
       .then((amizadesResposta) => {
-        const lista = Array.isArray(amizadesResposta.data) ? amizadesResposta.data : [];
+        const lista = Array.isArray(amizadesResposta.data)
+          ? amizadesResposta.data
+          : [];
         setAmigos(lista.filter((item) => item.status === "ACEITA"));
       })
       .catch((error) => setErro(erroApi(error)));
@@ -28,13 +98,25 @@ export default function EscreverCarta() {
     setAve("");
     setAves([]);
     if (!destinatario) return;
+
     let ativo = true;
     setCarregandoAves(true);
+    setErro("");
+
     aveService.listarParaDestinatario(destinatario)
-      .then(({ data }) => { if (ativo) setAves(Array.isArray(data) ? data : []); })
-      .catch(error => { if (ativo) setErro(erroApi(error)); })
-      .finally(() => { if (ativo) setCarregandoAves(false); });
-    return () => { ativo = false; };
+      .then(({ data }) => {
+        if (ativo) setAves(Array.isArray(data) ? data : []);
+      })
+      .catch((error) => {
+        if (ativo) setErro(erroApi(error));
+      })
+      .finally(() => {
+        if (ativo) setCarregandoAves(false);
+      });
+
+    return () => {
+      ativo = false;
+    };
   }, [destinatario]);
 
   useEffect(() => {
@@ -98,23 +180,54 @@ export default function EscreverCarta() {
               </option>
             ))}
           </select>
+
           {amigos.length === 0 && (
             <p className="form-hint">
-              Você precisa de uma amizade aceita para escolher um destinatário. <Link to="/amizades">Ver amizades</Link>
+              Você precisa de uma amizade aceita para escolher um destinatário.{" "}
+              <Link to="/amizades">Ver amizades</Link>
             </p>
           )}
 
-          <label htmlFor="ave">Escolha sua ave mensageira</label>
-          <select id="ave" value={ave} onChange={(e) => setAve(e.target.value)} required>
-            <option value="">{carregandoAves ? "Consultando aves..." : "Selecione uma ave"}</option>
-            {aves.map((item) => (
-              <option key={item.id_ave} value={item.id_ave}>
-                {item.nome} — {item.velocidade} km/h
-              </option>
-            ))}
-          </select>
-          {destinatario && aves.length === 0 && !carregandoAves && <p className="form-hint">Não há aves cadastradas com ocorrência no Estado do destinatário. Confira o Estado no perfil dele.</p>}
-          {!destinatario && <p className="form-hint">Selecione o destinatário para consultar as aves compatíveis com o Estado dele.</p>}
+          <div className="ave-selecao-cabecalho">
+            <div>
+              <label>Escolha sua ave mensageira</label>
+              <p className="form-hint">
+                Selecione uma ave para conhecer suas características e iniciar a viagem.
+              </p>
+            </div>
+            {ave && <span className="ave-selecionada-indicador">Ave selecionada</span>}
+          </div>
+
+          {!destinatario && (
+            <p className="form-hint">
+              Selecione o destinatário para consultar as aves compatíveis com o Estado dele.
+            </p>
+          )}
+
+          {destinatario && carregandoAves && (
+            <p className="form-hint">Consultando aves disponíveis...</p>
+          )}
+
+          {destinatario && !carregandoAves && aves.length > 0 && (
+            <div className="aves-carrossel" aria-label="Aves mensageiras disponíveis">
+              <div className="aves-lista">
+                {aves.map((item) => (
+                  <CartaoAve
+                    key={item.id_ave}
+                    item={item}
+                    selecionada={ave === String(item.id_ave)}
+                    onSelecionar={() => setAve(String(item.id_ave))}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {destinatario && aves.length === 0 && !carregandoAves && (
+            <p className="form-hint">
+              Não há aves cadastradas com ocorrência no Estado do destinatário. Confira o Estado no perfil dele.
+            </p>
+          )}
 
           <label htmlFor="conteudo">Conteúdo da carta</label>
           <textarea
@@ -130,7 +243,16 @@ export default function EscreverCarta() {
 
           <div className="letter-footer">
             <span><Bird size={18} /> Entrega calculada pela distância e pela ave escolhida</span>
-            <button className="btn-medieval" disabled={carregando || carregandoAves || aves.length === 0 || amigos.length === 0 || !destinatario}>
+            <button
+              className="btn-medieval"
+              disabled={
+                carregando ||
+                carregandoAves ||
+                !ave ||
+                amigos.length === 0 ||
+                !destinatario
+              }
+            >
               <Send size={18} />
               {carregando ? "Enviando..." : "Enviar carta"}
             </button>

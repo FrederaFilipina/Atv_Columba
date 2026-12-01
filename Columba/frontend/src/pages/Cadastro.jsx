@@ -33,6 +33,8 @@ export default function Cadastro() {
   const [erro, setErro] = useState("");
   const [carregando, setCarregando] = useState(false);
   const [consultandoCep, setConsultandoCep] = useState(false);
+  const [foto, setFoto] = useState(null);
+  const [fotoPreview, setFotoPreview] = useState("");
   const navigate = useNavigate();
 
   function alterar(e) {
@@ -83,11 +85,14 @@ export default function Cadastro() {
     setCarregando(true);
 
     try {
-      await authService.cadastro({
+      const dados = new FormData();
+      Object.entries({
         ...form,
         email: form.email.trim().toLowerCase(),
         cep: cepNumerico,
-      });
+      }).forEach(([chave, valor]) => dados.append(chave, valor));
+      if (foto) dados.append("foto_perfil", foto);
+      await authService.cadastro(dados);
 
       navigate("/login");
     } catch (error) {
@@ -118,6 +123,26 @@ export default function Cadastro() {
         )}
 
         <form onSubmit={cadastrar} className="medieval-form">
+          <div className="profile-photo-field">
+            <div className="profile-photo-preview">
+              {fotoPreview ? <img src={fotoPreview} alt="Prévia da foto de perfil" /> : <Bird size={34} />}
+            </div>
+            <div>
+              <label htmlFor="foto_perfil">Foto de perfil (opcional)</label>
+              <input
+                id="foto_perfil"
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/gif"
+                onChange={(e) => {
+                  const arquivo = e.target.files?.[0] || null;
+                  setFoto(arquivo);
+                  setFotoPreview(arquivo ? URL.createObjectURL(arquivo) : "");
+                }}
+              />
+              <small className="form-hint">JPG, PNG, WEBP ou GIF. Tamanho máximo: 5 MB.</small>
+            </div>
+          </div>
+
           <div className="form-grid">
             <div>
               <label htmlFor="nome">Nome completo</label>

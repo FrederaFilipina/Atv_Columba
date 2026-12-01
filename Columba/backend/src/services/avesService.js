@@ -1,5 +1,6 @@
 import * as repo from "../repositories/avesRepository.js";
 import * as usuarios from "../repositories/usuarioRepository.js";
+import { removerArquivoPublico } from "../utils/arquivos.js";
 export const listar = () => repo.listar();
 export async function listarParaDestinatario(idUsuario) {
   const destinatario = await usuarios.buscarPorId(idUsuario);
@@ -17,5 +18,11 @@ export async function salvar(dados,id) {
   }
   if (dados.estados !== undefined && (!Array.isArray(dados.estados) || dados.estados.some(uf=>! /^[A-Z]{2}$/.test(uf))))
     throw Object.assign(new Error("Informe uma lista de siglas de estados válidas."),{status:400});
-  return id ? repo.atualizar(id,dados) : repo.criar(dados);
+  if (!id) return repo.criar(dados);
+  const anterior = dados.imagem ? await repo.buscar(id) : null;
+  const atualizado = await repo.atualizar(id,dados);
+  if (anterior?.imagem && anterior.imagem !== atualizado?.imagem) {
+    await removerArquivoPublico(anterior.imagem);
+  }
+  return atualizado;
 }

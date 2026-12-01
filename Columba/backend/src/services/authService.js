@@ -72,6 +72,7 @@ export async function login(email, senha) {
       nome: existente.nome,
       username: existente.username,
       email: existente.email,
+      foto_perfil: existente.foto_perfil,
       tipo: existente.tipo || "USER"
     }
   };

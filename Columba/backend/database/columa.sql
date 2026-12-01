@@ -77,28 +77,32 @@ CREATE TABLE aves_estados (
 -- Dados de referência fornecidos no arquivo aves_migratorias_florianopolis_columba.md.
 -- Resistência e orientação são classificações estimadas para simulação.
 INSERT INTO aves (nome,regiao_migracao,imagem,velocidade,resistencia,orientacao,disponivel) VALUES
-('Suiriri','Norte','/aves/suiriri.png',30.00,3,3,TRUE),
-('Gavião-tesoura','Norte e Centro-Oeste','/aves/gaviao-tesoura.png',45.00,4,4,TRUE),
-('Juruviara','Norte','/aves/juruviara.png',25.00,2,3,TRUE),
-('Bem-te-vi-rajado','Norte e Centro-Oeste','/aves/bem-te-vi-rajado.png',30.00,2,3,TRUE),
-('Batuíra-de-bando','Norte, Nordeste e litoral brasileiro','/aves/batuira-de-bando.png',45.00,4,4,TRUE),
-('Maçarico-de-perna-amarela','Norte, Nordeste e litoral brasileiro','/aves/macarico-de-perna-amarela.png',50.00,4,4,TRUE),
-('Maçarico-grande-de-perna-amarela','Norte, Nordeste e litoral brasileiro','/aves/macarico-grande-de-perna-amarela.png',50.00,4,4,TRUE),
-('Maçarico-galego','Norte, Nordeste e litoral brasileiro','/aves/macarico-galego.png',50.00,4,4,TRUE),
-('Maçarico-pintado','Norte, Nordeste e litoral brasileiro','/aves/macarico-pintado.png',40.00,3,4,TRUE),
-('Trinta-réis-de-bando','Norte, Nordeste e litoral brasileiro','/aves/trinta-reis-de-bando.png',40.00,3,3,TRUE);
+('Suiriri Melancholicus','Norte','backend/uploads/aves/suiriri1.png',30.00,3,3,TRUE),
+('Suiriri Albogularis','Norte','backend/uploads/aves/suiriri2.png',35.00,3,3,TRUE),
+('Suiriri Rixosa','Norte','backend/uploads/aves/suiriri3.png',40.00,3,3,TRUE),
+('Gavião-tesoura','Norte e Centro-Oeste','backend/uploads/aves/gaviaotesoura.png',45.00,4,4,TRUE),
+('Juruviara','Norte','backend/uploads/aves/juruviara.png',25.00,2,3,TRUE),
+('Bem-te-vi-rajado Maculatus','Norte e Centro-Oeste','backend/uploads/aves/bemtevirajado1.png',20.00,2,3,TRUE),
+('Bem-te-vi-rajado Solitarius','Norte e Centro-Oeste','backend/uploads/aves/bemtevirajado2.png',35.00,2,3,TRUE),
+('Batuíra-de-bando','Norte, Nordeste e litoral brasileiro','backend/uploads/aves/batuiradebando.png',45.00,4,4,TRUE),
+('Maçarico-de-perna-amarela','Norte, Nordeste e litoral brasileiro','backend/uploads/aves/macaricodepernaamarela.png',50.00,4,4,TRUE),
+('Maçarico-galego','Norte, Nordeste e litoral brasileiro','backend/uploads/aves/macaricogalego.png',50.00,4,4,TRUE),
+('Maçarico-pintado','Norte, Nordeste e litoral brasileiro','backend/uploads/aves/macaricopintado.png',40.00,3,4,TRUE),
+('Trinta-réis-de-bando','Norte, Nordeste e litoral brasileiro','backend/uploads/aves/trintareisdebando.png',40.00,3,3,TRUE);
 
 INSERT INTO aves_estados (id_ave,sigla_estado)
 SELECT a.id_ave, e.sigla_estado
 FROM aves a
 JOIN (
- SELECT 'Suiriri' ave,'AC,AM,AP,PA,RO,RR,TO' estados UNION ALL
+ SELECT 'Suiriri Melancholicus' ave,'AC,AM,AP,PA,RO,RR,TO' estados UNION ALL
+ SELECT 'Suiriri Albogularis' ave,'AC,AM,AP,PA,RO,RR,TO' estados UNION ALL
+ SELECT 'Suiriri Rixosa' ave,'AC,AM,AP,PA,RO,RR,TO' estados UNION ALL
  SELECT 'Gavião-tesoura','AC,AM,PA,RO,MT,MS,GO,DF' UNION ALL
  SELECT 'Juruviara','AC,AM,AP,PA,RO,RR' UNION ALL
- SELECT 'Bem-te-vi-rajado','AC,AM,PA,RO,MT,MS,GO' UNION ALL
+ SELECT 'Bem-te-vi-rajado Maculatus','AC,AM,PA,RO,MT,MS,GO' UNION ALL
+ SELECT 'Bem-te-vi-rajado Solitarius','AC,AM,PA,RO,MT,MS,GO' UNION ALL
  SELECT 'Batuíra-de-bando','AP,PA,MA,PI,CE,RN,PB,PE,AL,SE,BA,ES,RJ,SP,PR,SC,RS' UNION ALL
  SELECT 'Maçarico-de-perna-amarela','AP,PA,MA,PI,CE,RN,PB,PE,BA,ES,RJ,SP,PR,SC,RS' UNION ALL
- SELECT 'Maçarico-grande-de-perna-amarela','AP,PA,MA,PI,CE,RN,PB,PE,BA,ES,RJ,SP,PR,SC,RS' UNION ALL
  SELECT 'Maçarico-galego','AP,PA,MA,PI,CE,RN,PB,PE,BA,ES,RJ,SP,SC' UNION ALL
  SELECT 'Maçarico-pintado','AP,PA,MA,PI,CE,RN,PB,PE,BA,ES,RJ,SP,PR,SC,RS' UNION ALL
  SELECT 'Trinta-réis-de-bando','AP,PA,MA,PI,CE,RN,PB,PE,BA,ES,RJ,SP,PR,SC,RS'

@@ -1,8 +1,39 @@
 
 import axios from "axios";
 
+export const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+
+
+export function urlImagem(caminho) {
+  if (!caminho) return "";
+
+  // Imagens hospedadas externamente
+  if (/^https?:\/\//i.test(caminho)) {
+    return caminho;
+  }
+
+  const baseURL = API_URL.replace(/\/+$/, "");
+
+  // Remove barras iniciais
+  let caminhoLimpo = caminho.replace(/^\/+/, "");
+
+  // Corrige caminhos antigos salvos no banco
+  caminhoLimpo = caminhoLimpo.replace(
+    /^backend\/uploads\//i,
+    "uploads/"
+  );
+
+  // Evita duplicação da pasta uploads
+  if (!caminhoLimpo.startsWith("uploads/")) {
+    caminhoLimpo = `uploads/${caminhoLimpo}`;
+  }
+
+  return `${baseURL}/${caminhoLimpo}`;
+}
+
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:3000",
+  baseURL: API_URL,
   timeout: 15000,
 });
 
@@ -43,6 +74,7 @@ export const authService = {
 export const usuarioService = {
   perfil: () => api.get("/api/usuarios/perfil"),
   atualizar: (dados) => api.put("/api/usuarios/perfil", dados),
+  excluir: () => api.delete("/api/usuarios/perfil"),
 };
 
 export const cartaService = {

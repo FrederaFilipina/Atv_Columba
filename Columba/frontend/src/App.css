@@ -1884,3 +1884,266 @@ padding: 14px;
     flex: 1 1 130px;
   }
 }
+
+
+/* Fotos de perfil e exclusão de conta */
+.profile-photo-field {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 8px 0 18px;
+}
+.profile-photo-field > div:last-child {
+  flex: 1;
+  min-width: 0;
+}
+.profile-photo-preview {
+  width: 88px;
+  height: 88px;
+  flex: 0 0 88px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #8b6938;
+  background: rgba(255,250,230,.7);
+  border: 2px solid var(--borda);
+  border-radius: 50%;
+}
+.profile-photo-preview img,
+.columba-user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.columba-user-avatar {
+  overflow: hidden;
+}
+.account-danger {
+  border: 2px solid #9a382b;
+  background: #f2d9c9;
+}
+.account-danger h2 {
+  color: #852c20;
+}
+.account-danger p {
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+.btn-delete-account {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 18px;
+  color: #fff;
+  background: #852c20;
+  border: 1px solid #642017;
+  border-radius: 4px;
+  font-weight: 700;
+}
+.btn-delete-account:hover {
+  background: #6e241b;
+}
+@media (max-width: 600px) {
+  .profile-photo-field {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+
+/* ==========================================
+   SELEÇÃO HORIZONTAL DE AVES MENSAGEIRAS
+========================================== */
+
+.ave-selecao-cabecalho {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 8px;
+}
+
+.ave-selecao-cabecalho label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.ave-selecionada-indicador {
+  padding: 5px 11px;
+  border: 1px solid #789453;
+  border-radius: 20px;
+  background: #dbe9c7;
+  color: #304d24;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.aves-carrossel {
+  width: 100%;
+  min-width: 0;
+  margin: 10px 0 22px;
+  padding: 4px 2px 15px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: #98713d #e5d2ad;
+}
+
+.aves-carrossel::-webkit-scrollbar {
+  height: 11px;
+}
+
+.aves-carrossel::-webkit-scrollbar-track {
+  border: 1px solid #c4a675;
+  border-radius: 20px;
+  background: #e5d2ad;
+}
+
+.aves-carrossel::-webkit-scrollbar-thumb {
+  border: 2px solid #e5d2ad;
+  border-radius: 20px;
+  background: #98713d;
+}
+
+.aves-carrossel::-webkit-scrollbar-thumb:hover {
+  background: #68491f;
+}
+
+.aves-lista {
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+  width: max-content;
+  min-width: 100%;
+}
+
+.ave-card {
+  position: relative;
+  display: flex;
+  flex: 0 0 270px;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid #b58b4b;
+  border-radius: 7px;
+  background: rgba(255, 248, 222, .82);
+  color: #342415;
+  text-align: left;
+  scroll-snap-align: start;
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+
+.ave-card:hover {
+  border-color: #76501f;
+  box-shadow: 0 5px 14px rgba(65, 37, 8, .16);
+  transform: translateY(-2px);
+}
+
+.ave-card.selecionada {
+  border: 3px solid #42613d;
+  box-shadow: 0 0 0 3px rgba(66, 97, 61, .16);
+}
+
+.ave-card:focus-visible {
+  outline: 3px solid #b58b3e;
+  outline-offset: 3px;
+}
+
+.ave-card-imagem {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 155px;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e8d7b4, #c6b087);
+}
+
+.ave-card-imagem img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ave-card-sem-imagem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  color: #765a32;
+}
+
+.ave-card-sem-imagem span {
+  font-size: 13px;
+}
+
+.ave-card-selo {
+  position: absolute;
+  right: 9px;
+  top: 9px;
+  padding: 5px 9px;
+  border: 1px solid #d7c59b;
+  border-radius: 20px;
+  background: #29432f;
+  color: #fff2d2;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ave-card-conteudo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px;
+}
+
+.ave-card-conteudo h3 {
+  min-height: 48px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(125, 85, 35, .3);
+  color: #49321a;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.ave-card-atributo {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: center;
+  gap: 2px 8px;
+  color: #755936;
+  font-size: 15px;
+}
+
+.ave-card-atributo svg {
+  grid-row: span 2;
+  color: #79582d;
+}
+
+.ave-card-atributo strong {
+  grid-column: 2;
+  color: #342415;
+  font-size: 16px;
+}
+
+@media (max-width: 600px) {
+  .ave-card {
+    flex-basis: 245px;
+  }
+
+  .ave-card-imagem {
+    height: 140px;
+  }
+
+  .ave-selecao-cabecalho {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

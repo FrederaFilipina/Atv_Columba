@@ -1,9 +1,10 @@
 import { Router } from "express";
 import * as c from "../controllers/avesController.js";
 import { autenticar, apenasAdmin, exigirSenhaAtualizada } from "../middlewares/auth.js";
+import { uploadImagemAve } from "../middlewares/upload.js";
 const router=Router();
 router.get("/",autenticar,exigirSenhaAtualizada,c.listar);
 router.get("/destinatario/:id_usuario",autenticar,exigirSenhaAtualizada,c.listarParaDestinatario);
-router.post("/",autenticar,exigirSenhaAtualizada,apenasAdmin,c.criar);
-router.put("/:id",autenticar,exigirSenhaAtualizada,apenasAdmin,c.atualizar);
+router.post("/",autenticar,exigirSenhaAtualizada,apenasAdmin,uploadImagemAve.single("imagem"),c.criar);
+router.put("/:id",autenticar,exigirSenhaAtualizada,apenasAdmin,uploadImagemAve.single("imagem"),c.atualizar);
 export default router;

@@ -1,20 +1,36 @@
-# React + Vite
+# Frontend Columba
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A interface do Columba utiliza React, Vite e JavaScript.
 
-Currently, two official plugins are available:
+Consulte o [README principal](../README.md) para ver o passo a passo completo de instalação do MySQL, configuração do backend e execução da aplicação.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Executar somente o frontend
 
-## React Compiler
+Com o backend já configurado e em execução:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the Oxlint configuration
+Acesse o endereço exibido pelo Vite, normalmente `http://localhost:5173`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Por padrão, as chamadas à API são direcionadas para `http://localhost:3000`. Para alterar esse endereço, crie um arquivo `.env` nesta pasta:
 
+```env
+VITE_API_URL=http://localhost:3000
+```
 
-## Endereço por CEP
+Após modificar variáveis de ambiente, reinicie o servidor do Vite.
+
+## Outros comandos
+
+```bash
+npm run build
+npm run preview
+npm run lint
+```
+
+## Consulta de CEP
+
 O frontend consulta `GET /api/cep/:cep` após o preenchimento dos oito dígitos. Rua, bairro, cidade e Estado são preenchidos automaticamente; Estado recebe a sigla da UF (ex.: SC).

@@ -1,4 +1,6 @@
 import express from "express";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import cors from "cors";
 import authRoutes from "./routes/authRoute.js";
 import usuarioRoutes from "./routes/usuarioRoute.js";
@@ -11,8 +13,10 @@ import cepRoutes from "./routes/cepRoute.js";
 import { errorHandler } from "./middlewares/error.js";
 
 const app=express();
+const diretorioUploads = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../uploads");
 app.use(cors({ origin: process.env.FRONTEND_URL?.split(",") || true }));
 app.use(express.json({limit:"1mb"}));
+app.use("/uploads", express.static(diretorioUploads, { fallthrough: false, maxAge: "7d" }));
 app.get("/",(req,res)=>res.json({mensagem:"API Columba funcionando!"}));
 app.use("/api/cep",cepRoutes);
 app.use("/api/auth",authRoutes);

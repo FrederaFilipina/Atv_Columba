@@ -8,7 +8,7 @@ import {
   UserRound,
 } from "lucide-react";
 
-import { notificacaoService, erroApi } from "../services/api";
+import { notificacaoService, erroApi, urlImagem } from "../services/api";
 
 export default function Header({ usuario, sair }) {
   const navigate = useNavigate();
@@ -160,7 +160,9 @@ export default function Header({ usuario, sair }) {
             </div>
 
             <div className="columba-user-avatar">
-              <UserRound size={19} />
+              {usuario?.foto_perfil
+                ? <img src={urlImagem(usuario.foto_perfil)} alt="Foto de perfil" />
+                : <UserRound size={19} />}
             </div>
           </div>
 
